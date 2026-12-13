@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Analytics</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>SMART MART</h2>
+
+<a href="/dashboard">Dashboard</a>
+<a href="/products">Products</a>
+<a href="/sell">Sell Products</a>
+<a href="/sold_products">Sold Products</a>
+<a href="/inventory">Inventory</a>
+<a href="/alerts">Alerts</a>
+<a href="/analytics">Analytics</a>
+
+</div>
+
+<div class="main">
+
+<h1>Analytics Dashboard</h1>
+
+<div class="analytics-container">
+
+<a class="chart-btn" href="/top_chart">
+Top Selling Products
+</a>
+
+<a class="chart-btn" href="/festival_chart">
+Festival Sales
+</a>
+
+<a class="chart-btn" href="/season_chart">
+Season Sales
+</a>
+
+<a class="chart-btn" href="/demand_supply_chart">
+Demand vs Supply
+</a>
+
+<a class="chart-btn" href="/monthly_sales_chart">
+Monthly Sales
+</a>
+
+<a class="chart-btn" href="/monthly_profit_chart">
+Monthly Profit
+</a>
+
+<a class="chart-btn" href="/yearly_sales_chart">
+Yearly Sales
+</a>
+
+<a class="chart-btn" href="/yearly_profit_chart">
+Yearly Profit
+</a>
+
+<div class="chart-btn"
+     style="
+     background:white;
+     color:black;
+     height:auto;
+     display:block;
+     padding:25px;">
+
+<h3 style="margin-top:0;">
+Pack Comparison
+</h3>
+
+<select id="productSelect"
+style="width:100%;margin-bottom:15px;">
+
+{% for item in products %}
+
+<option value="{{ item[0] }}">
+{{ item[0] }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<button
+type="button"
+onclick="goPackChart()"
+style="width:100%;">
+Analyze
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function goPackChart() {
+
+    let p =
+    document.getElementById(
+        "productSelect"
+    ).value;
+
+    window.location.href =
+    "/pack_chart/" + p;
+}
+
+</script>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Alerts</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>SMART MART</h2>
+
+<a href="/dashboard">Dashboard</a>
+<a href="/products">Products</a>
+<a href="/sell">Sell Products</a>
+<a href="/sold_products">Sold Products</a>
+<a href="/inventory">Inventory</a>
+<a href="/alerts">Alerts</a>
+<a href="/analytics">Analytics</a>
+
+</div>
+
+<div class="main">
+
+<h1>Alerts</h1>
+
+<h2>Low Stock</h2>
+
+<table>
+
+{% for row in low_stock %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+<td>{{ row[4] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<h2>Expired Products</h2>
+
+<table>
+
+{% for row in expired %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+<td>{{ row[7] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

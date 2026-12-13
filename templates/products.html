@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Products</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>SMART MART</h2>
+
+<a href="/dashboard">Dashboard</a>
+<a href="/products">Products</a>
+<a href="/sell">Sell Products</a>
+<a href="/sold_products">Sold Products</a>
+<a href="/inventory">Inventory</a>
+<a href="/alerts">Alerts</a>
+<a href="/analytics">Analytics</a>
+
+</div>
+
+<div class="main">
+
+<h1>Products</h1>
+
+<div class="form-box">
+
+<form action="/add" method="POST">
+
+<input type="text"
+name="name"
+placeholder="Product Name"
+required>
+
+<input type="number"
+step="0.1"
+name="pack_size"
+placeholder=" "
+required>
+
+<select name="unit">
+
+<option value="Kg">Kg</option>
+<option value="Grams">Grams</option>
+<option value="Liters">Liters</option>
+<option value="ML">ML</option>
+<option value="Pieces">Pieces</option>
+<option value="Pack">Pack</option>
+
+</select>
+
+<input type="number"
+name="quantity"
+placeholder="Quantity"
+required>
+
+<input type="number"
+step="0.01"
+name="cost_price"
+placeholder="Cost Price"
+required>
+
+<input type="number"
+step="0.01"
+name="selling_price"
+placeholder="Selling Price"
+required>
+
+<input type="number"
+name="demand"
+placeholder="Demand"
+required>
+
+<input type="number"
+name="supply"
+placeholder="Supply"
+required>
+
+<input type="date"
+name="expiry"
+required>
+
+<button type="submit">
+Add Product
+</button>
+
+</form>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+<th>Product</th>
+<th>Pack</th>
+<th>Stock</th>
+<th>Cost Price</th>
+<th>Selling Price</th>
+<th>Demand</th>
+<th>Supply</th>
+<th>Expiry</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+<td>{{ row[0] }}</td>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }} {{ row[3] }}</td>
+
+<td>{{ row[4] }}</td>
+
+<td>₹ {{ row[6] }}</td>
+
+<td>₹ {{ row[5] }}</td>
+
+<td>{{ row[7] }}</td>
+
+<td>{{ row[8] }}</td>
+
+<td>{{ row[9] }}</td>
+
+<td>
+
+{% if row[9] < today %}
+
+<span style="color:red;font-weight:bold;">
+Expired
+</span>
+
+{% elif row[4] == 0 %}
+
+<span class="sold">
+Sold Out
+</span>
+
+{% elif row[4] <= 5 %}
+
+<span class="low">
+Low Stock
+</span>
+
+{% else %}
+
+<span class="available">
+Available
+</span>
+
+{% endif %}
+
+</td>
+<td>
+    <a href="/delete_product/{{ row[0] }}"
+       onclick="return confirm('Delete this product?')"
+       style="
+       background:red;
+       color:white;
+       padding:8px 12px;
+       text-decoration:none;
+       border-radius:5px;">
+       Delete
+    </a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+</div>
+
+</body>
+</html>

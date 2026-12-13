@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Sold Products</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>SMART MART</h2>
+
+<a href="/dashboard">Dashboard</a>
+<a href="/products">Products</a>
+<a href="/sell">Sell Products</a>
+<a href="/sold_products">Sold Products</a>
+<a href="/inventory">Inventory</a>
+<a href="/alerts">Alerts</a>
+<a href="/analytics">Analytics</a>
+
+</div>
+
+<div class="main">
+
+<h1>Sold Products History</h1>
+
+<table>
+
+<tr>
+
+<th>Product</th>
+<th>Unit Size</th>
+<th>Sold Qty</th>
+<th>Selling Price</th>
+<th>Profit</th>
+<th>Season</th>
+<th>Festival</th>
+<th>Date</th>
+
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }} {{ row[3] }}</td>
+
+<td>{{ row[4] }}</td>
+
+<td>₹ {{ row[5] }}</td>
+
+<td>₹ {{ row[7] }}</td>
+
+<td>{{ row[8] }}</td>
+
+<td>{{ row[9] }}</td>
+
+<td>{{ row[10] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
